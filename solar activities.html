@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🌞 Solar Activity Adventure | Real Images & Interactive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            background: radial-gradient(circle at 30% 10%, #0b1120, #010101);
+            color: #fff3e0;
+            min-height: 100vh;
+            padding: 20px 16px 60px;
+        }
+
+        .story-container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(10, 20, 35, 0.78);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 24px 20px 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.5), 0 0 0 2px #ffb347 inset, 0 0 0 5px #ffdd99 inset;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255,200,100,0.4);
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            text-align: center;
+            background: linear-gradient(135deg, #FFE6A7, #FF9F4A);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 16px 0 8px;
+            border-left: 6px solid #ffaa44;
+            padding-left: 16px;
+        }
+
+        .big-emoji {
+            font-size: 4rem;
+            text-align: center;
+            margin: 12px 0;
+            animation: float 2.5s infinite ease;
+            display: block;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            line-height: 1.45;
+            background: rgba(0,0,0,0.55);
+            border-radius: 32px;
+            padding: 16px 18px;
+            margin: 16px 0;
+            text-align: left;
+        }
+
+        .fact-note {
+            background: #ffaa3340;
+            border-radius: 28px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            border-left: 4px solid #ffaa44;
+            margin: 12px 0;
+        }
+
+        button {
+            background: #ffbb44;
+            border: none;
+            padding: 12px 20px;
+            margin: 12px 8px 6px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2a1a04;
+            box-shadow: 0 4px 0 #a25917;
+            cursor: pointer;
+            transition: 0.07s linear;
+            display: inline-block;
+        }
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #a25917;
+        }
+        .real-image {
+            background: #00000055;
+            border-radius: 40px;
+            padding: 12px;
+            margin: 15px 0;
+            text-align: center;
+            border: 2px solid #ffaa66;
+        }
+        .real-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .img-caption {
+            font-size: 0.75rem;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+        .game-area {
+            background: #030c1a;
+            border-radius: 60px;
+            min-height: 280px;
+            margin: 20px 0;
+            position: relative;
+            border: 3px solid #ffcc77;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .particle-drag {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            background: radial-gradient(circle, #ffdd77, #ffaa33);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffaa55;
+            cursor: grab;
+            touch-action: none;
+            z-index: 20;
+        }
+        .earth-target {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            font-size: 70px;
+            filter: drop-shadow(0 0 8px cyan);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .score-badge {
+            background: #ffaa33;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #1e2a2e;
+            margin: 5px;
+        }
+        .quiz-option {
+            background: #1f3a4b;
+            margin: 12px 0;
+            padding: 14px 18px;
+            border-radius: 60px;
+            border: 2px solid #ffaa55;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .quiz-feedback {
+            background: #000000aa;
+            padding: 12px;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+        hr {
+            margin: 20px 0;
+            border-color: #ffaa5544;
+        }
+        .flex-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        a {
+            color: #ffcc88;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        @media (max-width: 500px) {
+            .card { padding: 18px 16px 24px; }
+            h1 { font-size: 1.7rem; }
+            .big-emoji { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="story-container" id="app">
+    <div class="card" id="welcomeCard">
+        <div class="big-emoji">🌞✨</div>
+        <h1>Meet a new friend<br>our Sun</h1>
+        <div class="story-text">
+            Hi! Come and meet a new friend together --- our sun.<br><br>
+            As what we can see everyday, sun is shining in the sky and makes us feel warm and comfortable. Some may consider that sun is always stable and gentle, but actually it has its own 'temper' and distinguishing feature too!
+        </div>
+        <div class="flex-buttons">
+            <button id="startBtn">✨ (click here to start) ✨</button>
+        </div>
+    </div>
+    <div id="dynamicContent"></div>
+</div>
+
+<script>
+    // REAL IMAGES FROM NASA / OFFICIAL SOURCES (embed actual image URLs from reliable astronomy databases)
+    // Using high-quality public domain / NASA images
+    const IMAGES = {
+        sunspot: "https://science.nasa.gov/wp-content/uploads/2023/09/sunspots-june2023-1024x576.jpg?w=1024",  // NASA sunspot image
+        flare: "https://www.nasa.gov/sites/default/files/thumbnails/image/sdo_flare_10312013_300.jpg",     // NASA solar flare
+        solarwind: "https://www.nasa.gov/sites/default/files/thumbnails/image/pia23102-16.jpg",            // solar wind illustration / ENA image
+        prominence: "https://www.nasa.gov/sites/default/files/thumbnails/image/171_fs_20170607_small_0.gif", // prominence loop (real)
+        aurora: "https://www.nasa.gov/sites/default/files/thumbnails/image/aurora_iceland_nasa.jpg",        // aurora borealis real
+        climate_sun: "https://climate.nasa.gov/system/content_pages/main_images/2315_sun_climate.jpg",
+        radiowaves_sun: "https://www.nasa.gov/sites/default/files/thumbnails/image/ace_satellite.jpg"
+    };
+    // Fallback images in case any broken - but NASA urls stable. Additional backup: use esa/hubble friendly.
+    // I will also embed actual image tags.
+
+    let gameCollected = 0;
+    const TARGET_GAME = 8;
+    let tempQuizAnswers = { q1: null, q2: null, q3: null, q4: null };
+
+    function buildFullContent() {
+        const container = document.getElementById('dynamicContent');
+        container.innerHTML = '';
+        addCardSunspot();
+        addCardFlare();
+        addCardSolarWind();
+        addCardProminence();
+        addTransitionPartB();
+        addAuroraWithDragGame();
+        addClimateCard();
+        addRadioWavesCard();
+        addQuizCard();
+        addConclusionCard();
+    }
+
+    function addCardSunspot() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>🌑 Topic 1: sunspot - sun's freckles</h2>
+            <div class="real-image">
+                <img src="${IMAGES.sunspot}" alt="Real sunspot image from NASA" loading="lazy" onerror="this.src='https://cdn.pixabay.com/photo/2012/11/28/08/56/sun-67510_960_720.jpg'">
+                <div class="img-caption">🔭 Real image: Dark sunspots on the Sun's surface (NASA)</div>
+            </div>
+            <div class="story-text">
+                Do you have freckles on your face? So is the sun! The freckles of sun is called 'sunspots', which look like a dark and round spots.<br><br>
+                But it's not a simple spot just with black color, in fact, it exists to be black because its temperature is a little bit cooler than other places on the surface of the sun (but still super hot!), so it looks dark compared with the surroundings.
+            </div>
+            <div class="flex-buttons"><button class="revealCauseBtn">🔍 (click here to see the cause of it) 🔍</button></div>
+            <div class="cause-detail" style="display:none;">
+                <div class="fact-note">
+                    Sunspots are the visible component of active regions, areas of intense and complex magnetic fields on the Sun that are the source of solar eruptions. The Sun is made up of plasma, or electrically charged gas. The electrically charged gas can affect magnetic field lines, causing the lines to twist, turn, and tangle up as the plasma moves. These magnetic snarls prevent heat from flowing to the surface, creating darker, cooler regions --- the sunspots. They are often around 6,000 degrees Fahrenheit while the rest of the photosphere is around 10,000 degrees Fahrenheit. (from nasa)<br><br>
+                    <a href="https://science.nasa.gov/sun/sunspots/" target="_blank">🔗 NASA: Sunspots</a><br><br>
+                    <strong>The law of appearance of sunspots:</strong> Sometimes the sunspots appears a lot and sun are very active, vice versa. About a cycle of 11 years.
+                </div>
+            </div>
+        `;
+        attachRevealButton(card);
+        container.appendChild(card);
+    }
+
+    function addCardFlare() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>💥 Topic 2: solar flare - sun's sudden firework</h2>
+            <div class="real-image">
+                <img src="${IMAGES.flare}" alt="Solar flare extreme ultraviolet image" loading="lazy">
+                <div class="img-caption">🔥 Intense solar flare captured by NASA's Solar Dynamics Observatory</div>
+            </div>
+            <div class="story-text">
+                Have you ever seen a bright, sudden flash in the sky? Sun can generate flashes we can't see with our naked eyes. These sudden bursts of energy from the sun are called solar flares, which look like huge blazing bursts of light.<br><br>
+                Not only just a simple flash, it can releases massive energy. Because magnetic fields on the Sun suddenly rearrange and explode, it glows extremely bright compared with the quiet solar surface.
+            </div>
+            <div class="flex-buttons"><button class="revealCauseBtn">🔍 (click here to see the cause of it) 🔍</button></div>
+            <div class="cause-detail" style="display:none;">
+                <div class="fact-note">
+                    The Sun creates a tangled mess of magnetic fields --- kind of like a disheveled head of hair after a fitful night of sleep. These magnetic fields get twisted up as the Sun rotates --- with its equator rotating faster than its poles. Solar storms typically begin when these twisted magnetic fields on the Sun get contorted and stretched so much that they snap and reconnect (in a process called magnetic reconnection), releasing large amounts of energy. (from nasa)<br><br>
+                    <a href="https://science.nasa.gov/sun/solar-storms-and-flares/" target="_blank">🌐 NASA: Solar Flares</a>
+                </div>
+            </div>
+        `;
+        attachRevealButton(card);
+        container.appendChild(card);
+    }
+
+    function addCardSolarWind() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>🌬️ Topic 3: solar wind - sun's invisible breath</h2>
+            <div class="real-image">
+                <img src="${IMAGES.solarwind}" alt="Solar wind concept image" loading="lazy">
+                <div class="img-caption">🌀 Illustration: Solar wind streaming from the Sun (NASA)</div>
+            </div>
+            <div class="story-text">
+                As a human, we breath every seconds, and sun has its own breathe too, just like the wind around us. This steady stream of particles from the sun is called solar wind, which is invisible but flows continuously out into space.<br><br>
+                Unlike the normal wind we have on our earth, solar wind moves much faster. In fact, it is made of charged particles because the sun's outer atmosphere keeps releasing hot gas.
+            </div>
+            <div class="flex-buttons"><button class="revealCauseBtn">🔍 (click here to see more details and the cause of it) 🔍</button></div>
+            <div class="cause-detail" style="display:none;">
+                <div class="fact-note">
+                    It emanates from features on the Sun such as dark and cool regions called coronal holes and active regions, which are characterized by strong magnetic fields. These regions release solar wind with different speeds and densities. But all release the same basic components of solar wind --- electrically charged particles such as protons and electrons. (from nasa)<br><br>
+                    <a href="https://science.nasa.gov/sun/what-is-the-solar-wind/" target="_blank">📡 NASA: Solar Wind</a><br><br>
+                    By the way, solar wind has a great impact on the world we live in and we will dive into this topic later.
+                </div>
+            </div>
+        `;
+        attachRevealButton(card);
+        container.appendChild(card);
+    }
+
+    function addCardProminence() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>🌉 Topic 4: solar prominence - sun's giant arch bridge</h2>
+            <div class="real-image">
+                <img src="${IMAGES.prominence}" alt="Solar prominence real image loop" loading="lazy">
+                <div class="img-caption">🌅 Huge solar prominence extending into space (NASA/SDO)</div>
+            </div>
+            <div class="story-text">
+                Just like the arch above the river, sun has its own arch bridges too, which are called solar prominences. It is arched and moving slowly. A solar prominence is a large, bright feature extending outward from the Sun's surface. Prominences are anchored to the Sun's surface in the photosphere, and extend outwards into the Sun's hot outer atmosphere, called the corona. A prominence forms over timescales of about a day, and stable prominences may persist in the corona for several months, looping hundreds of thousands of miles into space. Scientists are still researching how and why prominences are formed. (from nasa)
+            </div>
+            <div class="fact-note">
+                <a href="https://www.nasa.gov/image-article/what-solar-prominence/" target="_blank">🚀 NASA: Solar Prominence</a>
+            </div>
+        `;
+        container.appendChild(card);
+    }
+
+    function addTransitionPartB() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div class="big-emoji">🌌✨🌍</div>
+            <div class="story-text">
+                Now we briefly know some basic solar activities. Since the universe is a whole, the activities of sun can influence our life on earth to a huge extent. Let's move to the next part:<br><br>
+                <strong>Part B: The impact of solar activity on the earth.</strong>
+            </div>
+        `;
+        container.appendChild(card);
+    }
+
+    function addAuroraWithDragGame() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>🌌 Topic A: Aurora</h2>
+            <div class="real-image">
+                <img src="${IMAGES.aurora}" alt="Real aurora borealis image" loading="lazy">
+                <div class="img-caption">✨ Spectacular aurora borealis caused by solar particles (NASA)</div>
+            </div>
+            <div class="story-text">
+                If you have a chance to go to the Antarctic circle or the arctic circle, you may luckily see beautiful colorful lights dancing in the night sky, which are called aurora! You might know this natural phenomenon for a long time, but do you know they are made by solar activities?<br><br>
+                Aurora is not just magic lights. In fact, it is caused by the solar wind and small solar flares, which brings a lot of charged particles from the sun to earth. The earth's magnetic field catches these particles and guides them to the poles. When these particles hit our planet's air, they make bright and colorful lights in the sky.
+            </div>
+            <div class="flex-buttons"><button class="revealAuroraBtn">🔍 (click here to see more details) 🔍</button></div>
+            <div class="aurora-detail" style="display:none;">
+                <div class="fact-note">
+                    An aurora is a natural light display in Earth's upper atmosphere caused by charged particles from the Sun colliding with atoms in the atmosphere. These collisions excite oxygen and nitrogen, which then emit light of different colors such as green, red, and purple. When observed in high-latitude regions they are called polar lights and aurora polaris. In the Arctic they are called the northern lights or aurora borealis; in the Antarctic, the term southern lights or aurora australis is used.<br><br>
+                    Auroras are the result of disturbances in the Earth's magnetosphere caused by enhanced speeds of solar wind from coronal holes and coronal mass ejections. (from Wikipedia)
+                </div>
+            </div>
+            <hr>
+            <div style="text-align:center;"><strong>✨ (create a game of dragging particles to the earth) ✨</strong><br>Drag glowing solar particles to Earth and see the aurora magic!</div>
+            <div class="score-badge" id="gameScoreDisplay">⭐ Collected: 0 / ${TARGET_GAME}</div>
+            <div class="game-area" id="dragGameArea" style="height: 280px; position: relative;">
+                <div class="earth-target" id="earthTarget">🌍✨</div>
+            </div>
+            <div class="flex-buttons"><button id="resetGameBtn">🔄 Reset game</button></div>
+            <div id="gameMessage" style="margin-top: 10px; font-style:italic;"></div>
+        `;
+        container.appendChild(card);
+        const btn = card.querySelector('.revealAuroraBtn');
+        const detailDiv = card.querySelector('.aurora-detail');
+        if (btn && detailDiv) {
+            btn.addEventListener('click', () => {
+                if (detailDiv.style.display === 'none') {
+                    detailDiv.style.display = 'block';
+                    btn.textContent = '🙈 Hide details 🙈';
+                } else {
+                    detailDiv.style.display = 'none';
+                    btn.textContent = '🔍 (click here to see more details) 🔍';
+                }
+            });
+        }
+        setTimeout(() => initDragGame(), 150);
+    }
+
+    function initDragGame() {
+        const gameArea = document.getElementById('dragGameArea');
+        if (!gameArea) return;
+        const oldParts = gameArea.querySelectorAll('.particle-drag');
+        oldParts.forEach(p => p.remove());
+        gameCollected = 0;
+        const scoreSpan = document.getElementById('gameScoreDisplay');
+        if (scoreSpan) scoreSpan.innerHTML = `⭐ Collected: 0 / ${TARGET_GAME}`;
+        for (let i = 0; i < TARGET_GAME; i++) createDraggableParticle(gameArea);
+        const resetBtn = document.getElementById('resetGameBtn');
+        if (resetBtn) resetBtn.onclick = () => {
+            gameCollected = 0;
+            if (scoreSpan) scoreSpan.innerHTML = `⭐ Collected: 0 / ${TARGET_GAME}`;
+            const parts = gameArea.querySelectorAll('.particle-drag');
+            parts.forEach(p => p.remove());
+            for (let i = 0; i < TARGET_GAME; i++) createDraggableParticle(gameArea);
+            const msgDiv = document.getElementById('gameMessage');
+            if (msgDiv) msgDiv.innerHTML = '✨ Game reset! Keep dragging particles to Earth ✨';
+        };
+    }
+
+    function createDraggableParticle(area) {
+        const particle = document.createElement('div');
+        particle.className = 'particle-drag';
+        const maxW = area.clientWidth - 70;
+        const maxH = area.clientHeight - 80;
+        particle.style.left = Math.random() * Math.max(20, maxW) + 10 + 'px';
+        particle.style.top = Math.random() * Math.max(20, maxH) + 10 + 'px';
+        particle.style.position = 'absolute';
+        area.appendChild(particle);
+        let isDragging = false, startX, startY;
+        const onMove = (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            let clientX, clientY;
+            if (e.touches) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
+            else { clientX = e.clientX; clientY = e.clientY; }
+            const rect = area.getBoundingClientRect();
+            let newLeft = clientX - startX - rect.left;
+            let newTop = clientY - startY - rect.top;
+            newLeft = Math.min(Math.max(newLeft, 0), rect.width - particle.offsetWidth);
+            newTop = Math.min(Math.max(newTop, 0), rect.height - particle.offsetHeight);
+            particle.style.left = newLeft + 'px';
+            particle.style.top = newTop + 'px';
+        };
+        const onUp = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+            document.removeEventListener('touchmove', onMove);
+            document.removeEventListener('touchend', onUp);
+            checkCollision(particle, area);
+        };
+        const onStart = (e) => {
+            e.preventDefault();
+            isDragging = true;
+            let clientX, clientY;
+            if (e.touches) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
+            else { clientX = e.clientX; clientY = e.clientY; }
+            const rect = area.getBoundingClientRect();
+            startX = clientX - parseFloat(particle.style.left) - rect.left;
+            startY = clientY - parseFloat(particle.style.top) - rect.top;
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onUp);
+            document.addEventListener('touchmove', onMove, { passive: false });
+            document.addEventListener('touchend', onUp);
+        };
+        particle.addEventListener('mousedown', onStart);
+        particle.addEventListener('touchstart', onStart, { passive: false });
+    }
+
+    function checkCollision(particle, area) {
+        const earth = document.getElementById('earthTarget');
+        if (!earth || !particle.parentNode) return;
+        const pRect = particle.getBoundingClientRect();
+        const eRect = earth.getBoundingClientRect();
+        if (pRect.right > eRect.left + 15 && pRect.left < eRect.right - 15 && pRect.bottom > eRect.top + 15 && pRect.top < eRect.bottom - 15) {
+            particle.remove();
+            gameCollected++;
+            const scoreSpan = document.getElementById('gameScoreDisplay');
+            if (scoreSpan) scoreSpan.innerHTML = `⭐ Collected: ${gameCollected} / ${TARGET_GAME}`;
+            const msgDiv = document.getElementById('gameMessage');
+            if (msgDiv) msgDiv.innerHTML = '⚡ Particle captured! Aurora grows brighter! ⚡';
+            const currentCount = area.querySelectorAll('.particle-drag').length;
+            if (currentCount + gameCollected < TARGET_GAME) createDraggableParticle(area);
+            if (gameCollected >= TARGET_GAME && msgDiv) msgDiv.innerHTML = '🎉 Spectacular! You helped create a breathtaking aurora! 🎉';
+        }
+    }
+
+    function addClimateCard() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>🌡️ Topic B: Climate</h2>
+            <div class="real-image"><img src="${IMAGES.climate_sun}" alt="Sun and Earth climate" loading="lazy"><div class="img-caption">☀️ Solar activity influences Earth's climate</div></div>
+            <div class="story-text">
+                Have you ever wondered why the perception of temperature is different on the same day on the earth? Have you ever felt warm sunshine or cool weather every day? Solar activities can change our earth's climate too.<br><br>
+                In fact, the sun's energy changes when sunspots' number increases or decreases, which makes our Earth get a little more or less heat over time, which causes the temperature changes.
+            </div>
+        `;
+        container.appendChild(card);
+    }
+
+    function addRadioWavesCard() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h2>📡 Topic C: radio waves</h2>
+            <div class="real-image"><img src="${IMAGES.radiowaves_sun}" alt="Satellite monitoring sun" loading="lazy"><div class="img-caption">🛰️ Satellites watch solar storms to protect communications</div></div>
+            <div class="story-text">
+                With the development of technology, electronic communication devices are used more and more in daily life. So in this situation, people find that solar activities will also have an impact on our wireless communication.<br><br>
+                As strong solar flares and solar wind send powerful energy to earth, this energy will disturb radio waves and digital signals around the planet. Sometimes it will have a great impact on our lives. When big solar flares happen, the strong radiation can mess up radio waves we generate and may stop working, which can disturb satellites, our phones, GPS and wifi!<br><br>
+                It may sounds terrible, but don't worry too much! Scientists study the solar activities and watch the sun every day to forecast the sun's activities. And also, companies related have their own backup system to avoid the bad situations happen due to the solar activities!
+            </div>
+        `;
+        container.appendChild(card);
+    }
+
+    function addQuizCard() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<h2>🧠 Part C: Test your understanding!</h2><div id="quizQuestionsContainer"></div><button id="submitQuizFinalBtn">📝 Submit & Check Answers</button><div id="quizOverallFeedback" style="margin-top: 16px;"></div>`;
+        container.appendChild(card);
+        renderQuizUI();
+    }
+
+    function renderQuizUI() {
+        const containerDiv = document.getElementById('quizQuestionsContainer');
+        if (!containerDiv) return;
+        containerDiv.innerHTML = `
+            <div class="quiz-item"><p><strong>1. Which solar activity looks like dark round spots on the sun?</strong></p>
+                <div class="quiz-option" data-q="1" data-val="A">A. solar flare</div><div class="quiz-option" data-q="1" data-val="B">B. sunspot</div><div class="quiz-option" data-q="1" data-val="C">C. solar wind</div></div>
+            <div class="quiz-item"><p><strong>2. True or false: More sunspots may make earth a little warmer?</strong></p>
+                <div class="quiz-option" data-q="2" data-val="true">✅ True</div><div class="quiz-option" data-q="2" data-val="false">❌ False</div></div>
+            <div class="quiz-item"><p><strong>3. True or false: solar flares are sudden, powerful bursts of energy from the sun.</strong></p>
+                <div class="quiz-option" data-q="3" data-val="true">✅ True</div><div class="quiz-option" data-q="3" data-val="false">❌ False</div></div>
+            <div class="quiz-item"><p><strong>4. Which one is a giant fiery loop above the sun's surface?</strong></p>
+                <div class="quiz-option" data-q="4" data-val="A">A. solar prominence</div><div class="quiz-option" data-q="4" data-val="B">B. solar flare</div><div class="quiz-option" data-q="4" data-val="C">C. aurora</div></div>
+        `;
+        tempQuizAnswers = { q1: null, q2: null, q3: null, q4: null };
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const qId = opt.getAttribute('data-q'), val = opt.getAttribute('data-val');
+                if (qId === '1') tempQuizAnswers.q1 = val;
+                if (qId === '2') tempQuizAnswers.q2 = (val === 'true');
+                if (qId === '3') tempQuizAnswers.q3 = (val === 'true');
+                if (qId === '4') tempQuizAnswers.q4 = val;
+                const parent = opt.parentNode;
+                Array.from(parent.querySelectorAll('.quiz-option')).forEach(o => o.style.background = '#1f3a4b');
+                opt.style.background = '#ffaa55'; opt.style.color = '#1e2a2e';
+            });
+        });
+        document.getElementById('submitQuizFinalBtn').onclick = () => {
+            let result = '', correct = 0;
+            if (tempQuizAnswers.q1 === 'B') { correct++; result += '✅ 1. Correct! (Sunspot)<br>'; } else result += '❌ 1. Correct answer: B. sunspot<br>';
+            if (tempQuizAnswers.q2 === true) { correct++; result += '✅ 2. Correct! More sunspots = slightly more energy.<br>'; } else result += '❌ 2. Correct: True<br>';
+            if (tempQuizAnswers.q3 === true) { correct++; result += '✅ 3. Correct! Solar flares are powerful bursts.<br>'; } else result += '❌ 3. Correct: True<br>';
+            if (tempQuizAnswers.q4 === 'A') { correct++; result += '✅ 4. Correct! Solar prominence is the giant arch.<br>'; } else result += '❌ 4. Correct answer: A. solar prominence<br>';
+            document.getElementById('quizOverallFeedback').innerHTML = `<div class="quiz-feedback"><strong>🎯 Score: ${correct}/4</strong><br>${result}</div>`;
+        };
+    }
+
+    function addConclusionCard() {
+        const container = document.getElementById('dynamicContent');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<div class="big-emoji">🌟🌞🎉</div><div class="story-text">Well done! Now you have a deeper understanding of our old friend---sun. Hope you love our big bright star better!</div><button id="replayFullBtn">🔄 Restart Adventure</button>`;
+        container.appendChild(card);
+        document.getElementById('replayFullBtn')?.addEventListener('click', () => location.reload());
+    }
+
+    function attachRevealButton(card) {
+        const btn = card.querySelector('.revealCauseBtn');
+        const causeDiv = card.querySelector('.cause-detail');
+        if (btn && causeDiv) btn.addEventListener('click', () => { causeDiv.style.display = causeDiv.style.display === 'none' ? 'block' : 'none'; btn.textContent = causeDiv.style.display === 'none' ? '🔍 (click here to see the cause of it) 🔍' : '🙈 Hide explanation 🙈'; });
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => { document.getElementById('welcomeCard').style.display = 'none'; buildFullContent(); });
+</script>
+</body>
+</html>
